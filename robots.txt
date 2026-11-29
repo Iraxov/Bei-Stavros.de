@@ -1,0 +1,6 @@
+# Alle dürfen lesen. Solange die Seite Entwurf ist, verhindert noindex (Meta-Tag und Header) die Aufnahme bei Google.
+User-agent: *
+Allow: /
+
+# [[EINTRAGEN: Domain einsetzen, z. B. https://bei-stavros.de/sitemap.xml]]
+Sitemap: https://DOMAIN/sitemap.xml
