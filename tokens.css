@@ -31,7 +31,15 @@
 --hh:69px;
 
 /* Dekor (Bilder als Daten, keine fremden Server) */
---branch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Cpath d='M6 96C70 50 140 22 232 18' fill='none' stroke='%237d8f4e' stroke-width='3' stroke-linecap='round'/%3E%3Cg fill='%237d8f4e'%3E%3Cellipse cx='40' cy='78' rx='20' ry='7' transform='rotate(-38 40 78)'/%3E%3Cellipse cx='62' cy='52' rx='20' ry='7' transform='rotate(28 62 52)'/%3E%3Cellipse cx='94' cy='56' rx='20' ry='7' transform='rotate(-30 94 56)'/%3E%3Cellipse cx='118' cy='30' rx='20' ry='7' transform='rotate(30 118 30)'/%3E%3Cellipse cx='152' cy='34' rx='20' ry='7' transform='rotate(-26 152 34)'/%3E%3Cellipse cx='176' cy='12' rx='18' ry='6' transform='rotate(28 176 12)'/%3E%3C/g%3E%3Cg fill='%23241528'%3E%3Cellipse cx='84' cy='80' rx='10' ry='14' transform='rotate(-10 84 80)'/%3E%3Cellipse cx='140' cy='56' rx='10' ry='14' transform='rotate(-8 140 56)'/%3E%3C/g%3E%3C/svg%3E");
---leaves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%235f6f35' fill-opacity='.09'%3E%3Cellipse cx='24' cy='26' rx='11' ry='4.5' transform='rotate(-35 24 26)'/%3E%3Cellipse cx='40' cy='14' rx='11' ry='4.5' transform='rotate(25 40 14)'/%3E%3Cellipse cx='96' cy='92' rx='11' ry='4.5' transform='rotate(40 96 92)'/%3E%3Cellipse cx='112' cy='108' rx='11' ry='4.5' transform='rotate(-30 112 108)'/%3E%3C/g%3E%3Cg fill='%230a2d5c' fill-opacity='.08'%3E%3Ccircle cx='100' cy='24' r='2.4'/%3E%3Ccircle cx='28' cy='100' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
+--branch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Cpath d='M6 96C70 50 140 22 232 18' fill='none' stroke='%237d8f4e' s\
+troke-width='3' stroke-linecap='round'/%3E%3Cg fill='%237d8f4e'%3E%3Cellipse cx='40' cy='78' rx='20' ry='7' transform='rotate(-38 40 78)'/%3E%3Cellipse cx='62' \
+cy='52' rx='20' ry='7' transform='rotate(28 62 52)'/%3E%3Cellipse cx='94' cy='56' rx='20' ry='7' transform='rotate(-30 94 56)'/%3E%3Cellipse cx='118' cy='30' rx\
+='20' ry='7' transform='rotate(30 118 30)'/%3E%3Cellipse cx='152' cy='34' rx='20' ry='7' transform='rotate(-26 152 34)'/%3E%3Cellipse cx='176' cy='12' rx='18' r\
+y='6' transform='rotate(28 176 12)'/%3E%3C/g%3E%3Cg fill='%23241528'%3E%3Cellipse cx='84' cy='80' rx='10' ry='14' transform='rotate(-10 84 80)'/%3E%3Cellipse cx\
+='140' cy='56' rx='10' ry='14' transform='rotate(-8 140 56)'/%3E%3C/g%3E%3C/svg%3E");
+--leaves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%235f6f35' fill-opacity='.09'%3E%3\
+Cellipse cx='24' cy='26' rx='11' ry='4.5' transform='rotate(-35 24 26)'/%3E%3Cellipse cx='40' cy='14' rx='11' ry='4.5' transform='rotate(25 40 14)'/%3E%3Cellips\
+e cx='96' cy='92' rx='11' ry='4.5' transform='rotate(40 96 92)'/%3E%3Cellipse cx='112' cy='108' rx='11' ry='4.5' transform='rotate(-30 112 108)'/%3E%3C/g%3E%3Cg\
+ fill='%230a2d5c' fill-opacity='.08'%3E%3Ccircle cx='100' cy='24' r='2.4'/%3E%3Ccircle cx='28' cy='100' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
 --meander:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16' viewBox='0 0 24 16'%3E%3Cpath d='M0 14H24M20 14V2H4V10H12V6' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E");
 }
