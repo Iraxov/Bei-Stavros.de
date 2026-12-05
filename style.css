@@ -570,4 +570,4 @@ nav.d{display:flex}
 .hero .small a,.takeaway span a{color:var(--weiss);font-weight:700;text-decoration:underline}
 .hero .small a:hover,.takeaway span a:hover{color:var(--akzent-hell)}
 .logo{min-height:44px;display:flex;flex-direction:column;justify-content:center}
-@media(max-width:359px){.hin{gap:6px}.hin.wrap{padding:0 10px}.hin .btn.terra{padding:10px 12px}.logo small{letter-spacing:.04em}}vvvvvvvvvvvvv
+@media(max-width:359px){.hin{gap:6px}.hin.wrap{padding:0 10px}.hin .btn.terra{padding:10px 12px}.logo small{letter-spacing:.04em}}
