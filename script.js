@@ -241,7 +241,7 @@ function menue() {
     arts.forEach(function (art, ci) {
       var n = 0;
       items[ci].forEach(function (li) {
-        var m = !q || li.getAttribute('data-s').indexOf(q) > -1;
+        var m = !q || li.getAttribute('data-s').replace(/\s+/g, ' ').indexOf(q) > -1;
         li.hidden = !m;
         if (m) n++;
       });
