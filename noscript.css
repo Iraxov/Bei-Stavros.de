@@ -1,0 +1,2 @@
+/* Ohne JavaScript: alle Kategorien der Speisekarte sichtbar */
+.cpanel[hidden]{display:block!important;content-visibility:visible!important}
