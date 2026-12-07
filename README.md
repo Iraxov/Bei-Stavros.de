@@ -8,7 +8,8 @@ Statische Seite ohne Build-Schritt und ohne externe Abhängigkeiten. Beispielent
 - `404.html`: eigene Fehlerseite (wird von Netlify und GitHub Pages automatisch genutzt)
 - `tokens.css`: alle Werte (Farben, Schriften, Abstände, Ecken, Schatten). Neue Website = nur diese Datei anpassen
 - `style.css`: Aussehen der Bausteine, benutzt nur `var(--…)`, keine `#hex`-Farben
-- `script.js`: Menü, Öffnungszeiten, Feier-Anfrage, Karte nach Klick, Galerie, Speisekarte (jedes Modul läuft nur auf der Seite, auf der es gebraucht wird)
+- `script.js`: Menü, Öffnungszeiten, Feier-Anfrage, Karte nach Klick (Einwilligung gilt 6 Monate, Widerruf auf der Datenschutzseite), aktuelle Seite im Menü, Galerie, Speisekarte (jedes Modul läuft nur auf der Seite, auf der es gebraucht wird)
+- `noscript.css`: nur für Besucher ohne JavaScript, klappt alle Kategorien der Speisekarte auf (wird in `speisekarte.html` per `<noscript>` geladen)
 - `robots.txt`, `sitemap.xml`: für Google; `DOMAIN` vor dem Livegang ersetzen
 - `netlify.toml`: Netlify-Einstellungen, Sicherheits-Header, Indexsperre
 - `apple-touch-icon.png`, `og-image.png`: Symbole. Liegen als Base64-Text im Projekt unter `bei-stavros/quelle/` und werden mit `base64 -d datei.base64.txt > datei.png` zurückgewandelt (og-image erst beim Livegang einbinden)
@@ -35,4 +36,4 @@ Fotos als WebP (1200 x 900, max. 200 KB) in den Ordner `bilder/` legen. In `gale
 Siehe Abschnitt D in `checkliste-inhaber.md` und die Abnahme-Liste in `REGELN.md`.
 
 ## Hinweis zur 404-Seite
-Die Links in `404.html` sind relativ (`index.html`). Das passt, solange alle Seiten im Hauptordner liegen. Bei GitHub Pages als Projektseite (`…github.io/Bei-Stavros.de/`) funktioniert 404.html nur im Hauptordner; mit eigener Domain gibt es das Problem nicht.
+Die Links in `404.html` sind absolut (`/style.css`, `/index.html`), damit die Seite auch bei falschen Adressen in Unterordnern gestaltet bleibt. Das passt bei eigener Domain und bei Netlify. Bei GitHub Pages als Projektseite (`…github.io/Bei-Stavros.de/`) funktioniert das nicht; dort vor dem Livegang die Pfade um den Projektnamen ergänzen oder die eigene Domain nutzen.

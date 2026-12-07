@@ -137,15 +137,27 @@ function events() {
   set(byId[def] ? def : list[0].id);
 }
 
+/* ===== Karten-Einwilligung (gilt 6 Monate) ===== */
+var KARTE_KEY = 'stavros_karte';
+var KARTE_TAGE = 183;
+function karteLesen() { try { return localStorage.getItem(KARTE_KEY); } catch (e) { return null; } }
+function karteSchreiben(v) {
+  try { if (v) localStorage.setItem(KARTE_KEY, v); else localStorage.removeItem(KARTE_KEY); } catch (e) { /* Speicher gesperrt */ }
+}
+function karteErlaubt() {
+  var v = karteLesen();
+  if (!v) return false;
+  var m = /^yes:(\d+)$/.exec(v);
+  if (!m || (Date.now() - Number(m[1])) > KARTE_TAGE * 86400000) { karteSchreiben(null); return false; }
+  return true;
+}
+
 /* ===== Google-Karte: nur nach Klick ===== */
 function karte() {
   var mb = $('#mapbox');
   if (!mb || !$('#loadmap', mb)) return;
-  var KEY = 'stavros_karte';
   var reset = $('#c-reset');
   var idle = mb.innerHTML;
-  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function put(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) { /* Speicher gesperrt */ } }
   function load() {
     if ($('iframe', mb)) return;
     var src = mb.getAttribute('data-embed');
@@ -153,7 +165,7 @@ function karte() {
     var f = doc.createElement('iframe');
     f.title = mb.getAttribute('data-title') || 'Karte';
     f.loading = 'lazy';
-    f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.referrerPolicy = 'no-referrer';
     f.setAttribute('allowfullscreen', '');
     f.src = src;
     mb.textContent = '';
@@ -164,16 +176,46 @@ function karte() {
     var b = $('#loadmap', mb);
     if (!b) return;
     b.hidden = false;
-    b.addEventListener('click', function () { put('yes'); load(); });
+    b.addEventListener('click', function () { karteSchreiben('yes:' + Date.now()); load(); });
   }
   bind();
   if (reset) reset.addEventListener('click', function () {
-    put(null);
+    karteSchreiben(null);
     mb.innerHTML = idle;
     bind();
     reset.hidden = true;
   });
-  if (get() === 'yes') load();
+  if (karteErlaubt()) load();
+}
+
+/* ===== Datenschutzseite: Karten-Einwilligung widerrufen ===== */
+function widerruf() {
+  var b = $('#karte-widerruf'), info = $('#karte-widerruf-info');
+  if (!b) return;
+  function zeige() {
+    var ja = karteErlaubt();
+    b.hidden = !ja;
+    if (info) info.textContent = ja ? 'Aktuell ist die Karte von Ihnen freigegeben.' : 'Aktuell ist keine Einwilligung gespeichert.';
+  }
+  b.addEventListener('click', function () {
+    karteSchreiben(null);
+    zeige();
+    if (info) info.textContent = 'Ihre Einwilligung wurde widerrufen.';
+  });
+  zeige();
+}
+
+/* ===== Menü: aktuelle Seite kennzeichnen ===== */
+function aktuell() {
+  function norm(p) {
+    p = p.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+    return p.length > 1 ? p.replace(/\/$/, '') : p;
+  }
+  var hier = norm(location.pathname);
+  $$('nav a[href]').forEach(function (a) {
+    if (!/^https?:|^file:/.test(a.protocol) || a.hash) return;
+    if (norm(a.pathname) === hier) a.setAttribute('aria-current', 'page');
+  });
 }
 
 /* ===== Galerie: Bildansicht ===== */
@@ -228,6 +270,8 @@ function menue() {
     if (i !== undefined) chipOf[i] = c;
   });
   var inp = $('#mq'), tog = $('#mtoggle'), none = $('#mnone'), tb = $('#mtoolbar'), hd = $('header');
+  var idx = items.map(function (l) { return l.map(function (li) { return fold(li.textContent).replace(/\s+/g, ' '); }); });
+  var UF = 'onbeforematch' in doc;
   var st = arts.map(function () { return false; });
   var q = '', allOpen = false, act = -1;
 
@@ -240,8 +284,8 @@ function menue() {
     var any = false;
     arts.forEach(function (art, ci) {
       var n = 0;
-      items[ci].forEach(function (li) {
-        var m = !q || li.getAttribute('data-s').replace(/\s+/g, ' ').indexOf(q) > -1;
+      items[ci].forEach(function (li, ii) {
+        var m = !q || idx[ci][ii].indexOf(q) > -1;
         li.hidden = !m;
         if (m) n++;
       });
@@ -249,7 +293,7 @@ function menue() {
       art.hidden = !show;
       if (chipOf[ci]) chipOf[ci].hidden = !show;
       var open = q ? n > 0 : !!st[ci];
-      panels[ci].hidden = !open;
+      panels[ci].hidden = open ? false : (UF ? 'until-found' : true);
       heads[ci].setAttribute('aria-expanded', open ? 'true' : 'false');
       art.classList.toggle('open', open);
       $$('.sg', art).forEach(function (sg) { sg.hidden = !$$('.it', sg).some(function (li) { return !li.hidden; }); });
@@ -279,9 +323,10 @@ function menue() {
       chipsEl.scrollTo({ left: c.offsetLeft - (chipsEl.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
     }
   }
+  function tbH() { return tb && window.getComputedStyle(tb).position === 'sticky' ? tb.offsetHeight : 0; }
   var ticking = false;
   function spy() {
-    var linie = (hd ? hd.offsetHeight : 69) + (tb ? tb.offsetHeight : 0) + 24;
+    var linie = (hd ? hd.offsetHeight : 69) + tbH() + 24;
     var cur = -1, first = -1;
     for (var i = 0; i < arts.length; i++) {
       if (arts[i].hidden) continue;
@@ -297,6 +342,9 @@ function menue() {
   }, { passive: true });
   window.addEventListener('resize', function () { masse(); spy(); });
 
+  panels.forEach(function (p, ci) {
+    p.addEventListener('beforematch', function () { st[ci] = true; apply(); });
+  });
   list.addEventListener('click', function (e) {
     var b = e.target.closest('.chead');
     if (!b) return;
@@ -316,7 +364,7 @@ function menue() {
     inp.addEventListener('input', function () {
       q = fold(inp.value.trim());
       apply();
-      var y = list.getBoundingClientRect().top + window.pageYOffset - ((hd ? hd.offsetHeight : 69) + (tb ? tb.offsetHeight : 0) + 10);
+      var y = list.getBoundingClientRect().top + window.pageYOffset - ((hd ? hd.offsetHeight : 69) + tbH() + 10);
       if (window.pageYOffset > y) window.scrollTo(0, Math.max(0, y));
       spy();
     });
@@ -355,6 +403,8 @@ safe('reveal', reveal, revealAll);
 safe('hours', hours);
 safe('events', events);
 safe('karte', karte);
+safe('widerruf', widerruf);
+safe('aktuell', aktuell);
 safe('galerie', galerie);
 safe('menue', menue);
 })();

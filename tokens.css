@@ -13,6 +13,7 @@
 --auf-dunkel:#dbe8f8; --auf-dunkel-2:#c3d6ee; --auf-akzent:#201700;
 --grund:#fbf7ef; --paper:#fffdf8; --sand:#f4e8d0; --linie:#e0d2b4;
 --leiste:#cfe4f9; --leiste-linie:#8cc2ee;
+--fokus:var(--haupt-2); --fokus-hell:var(--akzent-hell);
 --markiert-bg:#fff1b8; --markiert-text:#4a3a00; --weiss:#fff;
 
 /* Schriften (höchstens 2 Familien, beide lokal/System) */
