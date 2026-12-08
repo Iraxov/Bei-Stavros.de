@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- [[EINTRAGEN: DOMAIN in allen Adressen durch die echte Domain ersetzen, z. B. bei-stavros.de]] -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://DOMAIN/</loc></url>
-<url><loc>https://DOMAIN/speisekarte.html</loc></url>
-<url><loc>https://DOMAIN/galerie.html</loc></url>
-<url><loc>https://DOMAIN/impressum.html</loc></url>
-<url><loc>https://DOMAIN/datenschutz.html</loc></url>
-</urlset>
