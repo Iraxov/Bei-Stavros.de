@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a2d5c"/><circle cx="46" cy="18" r="9" fill="#d4a84a"/><text x="32" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#fff">S</text></svg>
