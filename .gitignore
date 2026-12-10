@@ -1,0 +1,26 @@
+# Abhängigkeiten der Tests (werden mit "npm ci" neu installiert)
+node_modules/
+
+# Lighthouse- und Test-Berichte
+lighthouse-reports/
+.lighthouseci/
+test-results/
+playwright-report/
+*.report.html
+*.report.json
+
+# Protokolle und Zwischendateien
+npm-debug.log*
+*.log
+.npm/
+.cache/
+
+# Netlify CLI (lokal)
+.netlify/
+
+# Betriebssystem und Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

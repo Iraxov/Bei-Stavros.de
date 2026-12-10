@@ -10,7 +10,7 @@
 <!-- [[EINTRAGEN: beim Livegang die Zeile darüber auf index,follow stellen]] -->
 <link rel="canonical" href="https://bei-stavros.de/">
 <meta name="theme-color" content="#0a2d5c">
-<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Bei Stavros">
 <meta property="og:title" content="Bei Stavros – Griechisches Restaurant in Gütersloh">
@@ -20,6 +20,8 @@
 <meta property="og:image" content="https://bei-stavros.de/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Bei Stavros – Griechische Spezialitäten in Gütersloh-Friedrichsdorf">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="tokens.css">
@@ -28,52 +30,70 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "Restaurant",
- "name": "Bei Stavros",
- "url": "https://bei-stavros.de/",
- "image": "https://bei-stavros.de/og-image.png",
- "menu": "https://bei-stavros.de/speisekarte.html",
- "servesCuisine": [
-  "Greek",
-  "German",
-  "Pizza"
- ],
- "priceRange": "€€",
- "address": {
-  "@type": "PostalAddress",
-  "streetAddress": "Zur Großen Heide 22",
-  "postalCode": "33335",
-  "addressLocality": "Gütersloh",
-  "addressCountry": "DE"
- },
- "geo": {
-  "@type": "GeoCoordinates",
-  "latitude": "[[EINTRAGEN: Breitengrad]]",
-  "longitude": "[[EINTRAGEN: Längengrad]]"
- },
- "acceptsReservations": true,
- "telephone": "+4952099192683",
- "email": "stavros-stamatis@t-online.de",
- "openingHoursSpecification": [
+ "@graph": [
   {
-   "@type": "OpeningHoursSpecification",
-   "dayOfWeek": [
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday"
+   "@type": "Restaurant",
+   "@id": "https://bei-stavros.de/#restaurant",
+   "name": "Bei Stavros",
+   "url": "https://bei-stavros.de/",
+   "image": [
+    "https://bei-stavros.de/og-image.png"
    ],
-   "opens": "17:00",
-   "closes": "23:00"
+   "menu": "https://bei-stavros.de/speisekarte.html",
+   "hasMenu": "https://bei-stavros.de/speisekarte.html",
+   "servesCuisine": [
+    "Greek",
+    "German",
+    "Pizza"
+   ],
+   "priceRange": "€€",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Zur Großen Heide 22",
+    "postalCode": "33335",
+    "addressLocality": "Gütersloh",
+    "addressRegion": "Nordrhein-Westfalen",
+    "addressCountry": "DE"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "[[EINTRAGEN: Breitengrad als Zahl ohne Anführungszeichen, z. B. 51.9]]",
+    "longitude": "[[EINTRAGEN: Längengrad als Zahl ohne Anführungszeichen, z. B. 8.4]]"
+   },
+   "hasMap": "https://www.google.com/maps/search/?api=1&query=Zur%20Gro%C3%9Fen%20Heide%2022%2C%2033335%20G%C3%BCtersloh",
+   "acceptsReservations": true,
+   "telephone": "+49 5209 9192683",
+   "email": "stavros-stamatis@t-online.de",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "https://schema.org/Tuesday",
+      "https://schema.org/Wednesday",
+      "https://schema.org/Thursday",
+      "https://schema.org/Friday",
+      "https://schema.org/Saturday"
+     ],
+     "opens": "17:00",
+     "closes": "23:00"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "https://schema.org/Sunday",
+     "opens": "11:30",
+     "closes": "23:00"
+    }
+   ]
   },
   {
-   "@type": "OpeningHoursSpecification",
-   "dayOfWeek": [
-    "Sunday"
-   ],
-   "opens": "11:30",
-   "closes": "23:00"
+   "@type": "WebSite",
+   "@id": "https://bei-stavros.de/#website",
+   "url": "https://bei-stavros.de/",
+   "name": "Bei Stavros",
+   "inLanguage": "de-DE",
+   "publisher": {
+    "@id": "https://bei-stavros.de/#restaurant"
+   }
   }
  ]
 }
@@ -84,21 +104,15 @@
 <svg width="0" height="0" class="sr" aria-hidden="true" focusable="false">
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-<symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M7 17v3M17 17v3"/><circle cx="8" cy="14"
-r=".8"/><circle cx="16" cy="14" r=".8"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M7 17v3M17 17v3"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/></symbol>
 <symbol id="i-park" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></symbol>
-<symbol id="i-beer" viewBox="0 0 24 24"><path d="M6 8h9v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M15 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/><path d="M6
-8c0-2 1.5-3 3-3s3 1 3 3"/></symbol>
+<symbol id="i-beer" viewBox="0 0 24 24"><path d="M6 8h9v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M15 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/><path d="M6 8c0-2 1.5-3 3-3s3 1 3 3"/></symbol>
 <symbol id="i-plate" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-2 2-3 4-3 7h3v11"/></symbol>
-<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.4 4h-4.2l-1.4-4z"/></symbol>
 <symbol id="i-party" viewBox="0 0 24 24"><path d="M7 4h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 15v5M8 20h8"/></symbol>
-<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16
-7"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
 <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
 </svg>
 <header>
 <div class="wrap hin">
@@ -191,11 +205,11 @@ Borussia Dortmund. Skatspieler sind willkommen, dazu gibt es einen Kickerraum.</
 </div>
 </section>
 
-  <section id="feiern">
+<section id="feiern">
 <div class="wrap">
 <div class="feier rv">
 <div class="eyebrow">Feiern bei Stavros</div>
-<div aria-live="polite">
+<div>
 <h2 id="ev-h">Feier geplant? Fragen Sie uns an.</h2>
 <p id="ev-t">Bei uns ist Platz für Ihre Feier, ob mit dem Team, mit Freunden oder der Familie. Bitte reservieren Sie rechtzeitig. Sonderwünsche besprechen wir gern mit Ihnen.</p>
 </div>
@@ -455,7 +469,7 @@ Borussia Dortmund. Skatspieler sind willkommen, dazu gibt es einen Kickerraum.</
 </div>
 </section>
 
-  </main>
+</main>
 <footer>
 <div class="mea b"></div>
 <div class="wrap">

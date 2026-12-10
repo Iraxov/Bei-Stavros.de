@@ -1,0 +1,23 @@
+{
+  "name": "bei-stavros-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Statische Website Bei Stavros - nur Tests, kein Build-Schritt",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"tests/static/*.test.mjs\"",
+    "check:live": "node tests/live/check-live.mjs",
+    "test:browser": "node --test --test-reporter=spec --test-concurrency=1 \"tests/browser/*.test.mjs\"",
+    "test:lighthouse": "node tests/lighthouse/run-lighthouse.mjs",
+    "test:all": "npm test && npm run test:browser && npm run test:lighthouse"
+  },
+  "devDependencies": {
+    "html-validate": "^11.0.0",
+    "lighthouse": "^13.0.0",
+    "playwright-core": "^1.50.0",
+    "smol-toml": "^1.3.0"
+  }
+}

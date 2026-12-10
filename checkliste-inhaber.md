@@ -35,9 +35,10 @@ Offen sind Angaben vom Inhaber und die Schritte beim Livegang. Jede offene Stell
 - [ ] Netlify-Konto auf den Namen des Inhabers anlegen (er ist dann Vertragspartner für den Auftragsverarbeitungsvertrag)
 
 ## D. Beim Livegang selbst erledigen
+- [ ] `npm run check:live` ausführen: Erst wenn dieser Befehl fehlerfrei durchläuft, darf die Domain umgestellt werden (zusätzlich `npm test`, `npm run test:browser`, `npm run test:lighthouse -- --live`)
 - [ ] Suchbefehl von oben ausführen und jede Fundstelle erledigen
 - [ ] In den 5 Seiten `noindex,nofollow` auf `index,follow` stellen (404.html behält `noindex`)
-- [ ] In netlify.toml den Block `X-Robots-Tag` löschen
+- [ ] In netlify.toml den Block „Indexsperre“ (zwischen ANFANG und ENDE, `X-Robots-Tag`) löschen
 - [ ] Im JSON-LD (index.html) Breiten- und Längengrad eintragen
 - [ ] Footer-Zeile „Beispielentwurf einer neuen Website, keine offizielle Seite." in allen 6 HTML-Dateien entfernen
 - [ ] Gelbe Hinweise „Entwurf: …" im Impressum und Datenschutz entfernen
@@ -54,7 +55,7 @@ Offen sind Angaben vom Inhaber und die Schritte beim Livegang. Jede offene Stell
 - [ ] „Jetzt bei Google bewerten" antippen: Das Bewertungsfenster von BEI STAVROS öffnet sich
 - [ ] /speisekarte/ aufrufen: Die Seite sieht normal gestaltet aus
 - [ ] /speisekarte.html aufrufen: Verschwindet „.html" aus der Adresse, dann canonical, og:url und sitemap.xml anpassen (Netlify-Einstellung „Pretty URLs")
-- [ ] Karte laden. Bleibt sie leer: in script.js bei `f.referrerPolicy` `'no-referrer-when-downgrade'` setzen
+- [ ] Karte laden. script.js lädt sie mit `strict-origin-when-cross-origin`. Bleibt sie leer: Browser-Konsole prüfen (CSP `frame-src` in netlify.toml)
 - [ ] E-Mail an den Inhaber testen (auch Postfächer an der Domain)
 - [ ] Link in WhatsApp teilen: Vorschaubild erscheint
 - [ ] Seiten am Handy ansehen und Lighthouse laufen lassen

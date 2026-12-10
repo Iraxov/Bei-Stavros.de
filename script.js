@@ -18,8 +18,10 @@ function safe(name, fn, onFail) {
   }
 }
 function fold(s) {
-  return String(s).toLowerCase().replace(/ß/g, 'ss').normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
+  s = String(s).toLowerCase().replace(/ß/g, 'ss');
+  // Ältere Browser kennen normalize() nicht: dann ohne Akzent-Entfernung weiter
+  if (s.normalize) s = s.normalize('NFD');
+  return s.replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
 }
 var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -135,6 +137,9 @@ function events() {
   var m = new Date().getMonth();
   var def = (m === 10 || m === 11) ? 'weihnachten' : (m === 2 || m === 3) ? 'ostern' : m === 4 ? 'muttertag' : 'familie';
   set(byId[def] ? def : list[0].id);
+  // Erst nach der Vorauswahl ansagen lassen: Vorleseprogramme melden nur Änderungen durch Klick
+  var live = h ? h.parentNode : null;
+  if (live && live.setAttribute) live.setAttribute('aria-live', 'polite');
 }
 
 /* ===== Karten-Einwilligung (gilt 6 Monate) ===== */
@@ -157,15 +162,20 @@ function karte() {
   var mb = $('#mapbox');
   if (!mb || !$('#loadmap', mb)) return;
   var reset = $('#c-reset');
-  var idle = mb.innerHTML;
+  // Ausgangszustand als Kopie der Knoten merken (statt innerHTML: kein HTML-Text wird neu eingelesen)
+  var idle = Array.prototype.map.call(mb.childNodes, function (n) { return n.cloneNode(true); });
   function load() {
     if ($('iframe', mb)) return;
     var src = mb.getAttribute('data-embed');
-    if (!src) return;
+    // Nur Google-Adressen laden, passend zu frame-src in der Content-Security-Policy (netlify.toml)
+    if (!src || !/^https:\/\/(www|maps)\.google\.com\//.test(src)) return;
     var f = doc.createElement('iframe');
     f.title = mb.getAttribute('data-title') || 'Karte';
     f.loading = 'lazy';
-    f.referrerPolicy = 'no-referrer';
+    // Google erfährt nur "https://bei-stavros.de/", keine Unterseite. Die Adresse des Lokals steht
+    // ohnehin in der Karten-Adresse, mehr Datenschutz brächte 'no-referrer' also nicht,
+    // die Karte lädt so aber zuverlässiger.
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     f.setAttribute('allowfullscreen', '');
     f.src = src;
     mb.textContent = '';
@@ -181,7 +191,8 @@ function karte() {
   bind();
   if (reset) reset.addEventListener('click', function () {
     karteSchreiben(null);
-    mb.innerHTML = idle;
+    mb.textContent = '';
+    idle.forEach(function (n) { mb.appendChild(n.cloneNode(true)); });
     bind();
     reset.hidden = true;
   });
@@ -275,10 +286,14 @@ function menue() {
   var st = arts.map(function () { return false; });
   var q = '', allOpen = false, act = -1;
 
+  // Höhe der klebenden Werkzeugleiste: nur hier messen (beim Aufbau, Filtern und bei Größenänderung),
+  // nicht in jedem Scroll-Bild
+  var tbSticky = 0;
   function masse() {
     var hh = hd ? hd.offsetHeight : 69;
     root.style.setProperty('--hh', hh + 'px');
     if (tb) root.style.setProperty('--tb', tb.offsetHeight + 'px');
+    tbSticky = tb && window.getComputedStyle(tb).position === 'sticky' ? tb.offsetHeight : 0;
   }
   function apply() {
     var any = false;
@@ -323,7 +338,7 @@ function menue() {
       chipsEl.scrollTo({ left: c.offsetLeft - (chipsEl.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
     }
   }
-  function tbH() { return tb && window.getComputedStyle(tb).position === 'sticky' ? tb.offsetHeight : 0; }
+  function tbH() { return tbSticky; }
   var ticking = false;
   function spy() {
     var linie = (hd ? hd.offsetHeight : 69) + tbH() + 24;
@@ -340,7 +355,13 @@ function menue() {
     ticking = true;
     requestAnimationFrame(function () { ticking = false; spy(); });
   }, { passive: true });
-  window.addEventListener('resize', function () { masse(); spy(); });
+  // Größenänderung: höchstens einmal pro Bild neu messen
+  var tickingR = false;
+  window.addEventListener('resize', function () {
+    if (tickingR) return;
+    tickingR = true;
+    requestAnimationFrame(function () { tickingR = false; masse(); spy(); });
+  });
 
   panels.forEach(function (p, ci) {
     p.addEventListener('beforematch', function () { st[ci] = true; apply(); });
@@ -379,7 +400,9 @@ function menue() {
     });
   }
   function ausHash() {
-    var id = decodeURIComponent((location.hash || '').slice(1));
+    var id = (location.hash || '').slice(1);
+    // Kaputte Adressen wie #%E0 dürfen keinen Fehler auslösen
+    try { id = decodeURIComponent(id); } catch (e) { return false; }
     if (!id) return false;
     if (byId[id] !== undefined) { goCat(byId[id]); return true; }
     var el = doc.getElementById(id), art = el && el.closest ? el.closest('.cat') : null;

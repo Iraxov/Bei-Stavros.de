@@ -20,7 +20,7 @@ Statische Seite ohne Build-Schritt und ohne externe Abhängigkeiten. Ersetzt die
 Alle Platzhalter stehen als `[[EINTRAGEN: …]]` im Quelltext. Suchen mit: `grep -rn "\[\[EINTRAGEN" --include="*.html" --include="*.xml" --include="*.txt" --include="*.toml" .` Solange der Befehl etwas findet, geht die Seite nicht live.
 
 ## Veröffentlichen
-Hoster ist Netlify: Repository verbinden, kein Build-Befehl nötig. GitHub Pages nicht verwenden: Dort wirkt `netlify.toml` nicht (keine Header, keine Weiterleitungen, interne Dateien abrufbar), und der Datenschutztext nennt Netlify.
+Hoster ist Netlify: Repository verbinden. Netlify führt vor jedem Deploy `npm test` aus (steht in `netlify.toml`). Schlägt ein Test fehl, wird nichts veröffentlicht und die bisherige Version bleibt online. Tests und Livegang-Prüfung: siehe `TESTS.md`. GitHub Pages nicht verwenden: Dort wirkt `netlify.toml` nicht (keine Header, keine Weiterleitungen, interne Dateien abrufbar), und der Datenschutztext nennt Netlify.
 
 ## Domain
 1. In Netlify `bei-stavros.de` als Hauptdomain eintragen, `www.bei-stavros.de` dazu.

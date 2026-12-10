@@ -1,30 +1,96 @@
-# Netlify: Die Seite ist fertig, es ist kein Build-Befehl nötig.
+# Netlify: Die Seite selbst braucht keinen Build. Vor jeder Veröffentlichung laufen aber die
+# automatischen Prüfungen (npm test). Schlägt ein Test fehl, bricht Netlify ab und die alte
+# Fassung bleibt online. Veröffentlicht wird der Hauptordner; interne Dateien sind unten gesperrt.
 [build]
+  command = "npm test"
   publish = "."
 
+[build.environment]
+  NODE_VERSION = "22"
+
 # Sicherheits-Header für alle Seiten
+# - Strict-Transport-Security: 1 Jahr nur HTTPS. Bewusst ohne includeSubDomains und ohne preload:
+#   Unter bei-stavros.de können vom alten Anbieter noch Unteradressen laufen (z. B. Webmail),
+#   die kein gültiges Zertifikat haben. E-Mail selbst (MX, IMAP, SMTP) ist von HSTS nicht betroffen.
+#   includeSubDomains erst ergänzen, wenn alle Unteradressen geprüft sind.
+# - Permissions-Policy: fullscreen nur für die Seite selbst und die Google-Karte (nach Einwilligung).
+#   interest-cohort und browsing-topics fehlen bewusst: Die Funktionen gibt es nicht mehr, unbekannte
+#   Namen erzeugen Fehlermeldungen in der Browser-Konsole.
+# - Content-Security-Policy: nur eigene Dateien; Rahmen (iframe) nur von Google für die Karte.
+#   Inline-Skripte, style-Attribute und onclick=… sind gesperrt. JSON-Datenblöcke
+#   (application/ld+json, application/json) werden nicht ausgeführt und sind deshalb erlaubt.
 [[headers]]
   for = "/*"
   [headers.values]
+    Strict-Transport-Security = "max-age=31536000"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    Permissions-Policy = "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self \"https://www.google.com\" \"https://maps.google.com\"), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 
-# Bilder: 30 Tage zwischenspeichern
+# Zwischenspeichern (Cache-Control)
+# HTML-Seiten: kein eigener Eintrag. Netlify sendet dafür "public, max-age=0, must-revalidate",
+# der Browser fragt also bei jedem Aufruf nach, ob es eine neue Fassung gibt.
+# Wichtig: Cache-Control nie zusätzlich unter "/*" setzen. Treffen mehrere Regeln auf dieselbe
+# Adresse zu, hängt Netlify die Werte aneinander und der Header wird ungültig.
+# CSS und JavaScript haben keine Versionsnummer im Namen: nur 5 Minuten, danach neu prüfen.
+[[headers]]
+  for = "/tokens.css"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/style.css"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/noscript.css"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/script.js"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+# Symbole, Vorschaubild und Fotos: 7 Tage. Ein Foto austauschen = neuen Dateinamen verwenden,
+# sonst sehen wiederkehrende Besucher bis zu 7 Tage lang das alte Bild.
+[[headers]]
+  for = "/favicon.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/og-image.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
 [[headers]]
   for = "/bilder/*"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    Cache-Control = "public, max-age=604800"
 
+# ===== Indexsperre (Entwurf) – ANFANG =====
 # [[EINTRAGEN: beim Livegang den folgenden Block (Indexsperre) komplett löschen]]
+# Netlify führt beide "/*"-Blöcke zusammen. Dieser Block setzt nur X-Robots-Tag und kann
+# deshalb ohne Folgen für die Sicherheits-Header oben gelöscht werden.
 [[headers]]
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+# ===== Indexsperre (Entwurf) – ENDE =====
 
-# Interne Dateien sind unter der Domain nicht abrufbar
+# Interne Dateien und Ordner sind unter der Domain nicht abrufbar (Fehlerseite 404).
+# force = true: greift auch dann, wenn die Datei im veröffentlichten Ordner liegt.
 [[redirects]]
   from = "/README.md"
   to = "/404.html"
@@ -44,18 +110,64 @@
   force = true
 
 [[redirects]]
-  from = "/apple-touch-icon.png.base64.txt"
+  from = "/TESTS.md"
   to = "/404.html"
   status = 404
   force = true
 
 [[redirects]]
-  from = "/og-image.png.base64.txt"
+  from = "/netlify.toml"
   to = "/404.html"
   status = 404
   force = true
 
-# Adressen der alten Seite bei-stavros.de auf die neuen Seiten leiten
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tests/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/node_modules/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.github/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.git/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitignore"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Adressen der alten Seite bei-stavros.de auf die neuen Seiten leiten.
+# Ohne force: Eine Regel greift nur, wenn es unter der Adresse keine Datei gibt.
+# Dadurch entstehen keine Schleifen, auch nicht mit der Netlify-Einstellung "Pretty URLs".
+# Die Weiterleitung www.bei-stavros.de -> bei-stavros.de und http -> https erledigt Netlify
+# selbst (Hauptdomain im Netlify-Menü "Domain management" festlegen), dafür ist hier nichts nötig.
 [[redirects]]
   from = "/aktuelles/*"
   to = "/"
@@ -91,8 +203,9 @@
   to = "/#anfahrt"
   status = 301
 
+# /speisekarte/, /speisekarte/index.html und alle Unterseiten der alten Speisekarte
 [[redirects]]
-  from = "/speisekarte/index.html"
+  from = "/speisekarte/*"
   to = "/speisekarte.html"
   status = 301
 
@@ -107,14 +220,18 @@
   status = 301
 
 [[redirects]]
-  from = "/impressum/index.html"
+  from = "/galerie/*"
+  to = "/galerie.html"
+  status = 301
+
+[[redirects]]
+  from = "/impressum/*"
   to = "/impressum.html"
   status = 301
 
 [[redirects]]
-  from = "/datenschutz/index.html"
+  from = "/datenschutz/*"
   to = "/datenschutz.html"
   status = 301
 
 # Unbekannte Adressen: Netlify zeigt automatisch die Datei 404.html (keine Weiterleitung nötig).
-# Bei GitHub Pages greift 404.html im Hauptordner ebenfalls automatisch.

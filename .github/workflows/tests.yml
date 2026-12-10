@@ -1,0 +1,74 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Statische Prüfungen (npm test, wie Netlify)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # wie NODE_VERSION in netlify.toml
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  browser:
+    name: Browser-Tests und Lighthouse (Chrome)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Chrome-Version
+        run: google-chrome --version
+      - name: Browser-Tests
+        run: npm run test:browser
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: Lighthouse (Handy, alle Werte >= 90)
+        if: ${{ !cancelled() }}
+        run: npm run test:lighthouse
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          LH_RUNS: 3 # Leistungswerte schwanken auf geteilten Runnern; der beste von 3 Läufen zählt
+      - name: Lighthouse-Berichte hochladen
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports/
+          if-no-files-found: ignore
+
+  livegang:
+    name: Livegang-Prüfung (nur Info – im Entwurf absichtlich rot)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Im Entwurf sind Platzhalter und noindex gewollt. Dieser Job darf fehlschlagen,
+    # ohne den Workflow rot zu machen. Vor dem Livegang muss er grün sein.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check:live
