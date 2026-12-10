@@ -7,6 +7,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Browser-Tests (Lighthouse, Playwright) laufen nur lokal und bei GitHub Actions,
+  # Netlify installiert sie deshalb nicht mit (schnellerer, robusterer Build).
+  NPM_FLAGS = "--omit=optional"
 
 # Sicherheits-Header für alle Seiten
 # - Strict-Transport-Security: 1 Jahr nur HTTPS. Bewusst ohne includeSubDomains und ohne preload:

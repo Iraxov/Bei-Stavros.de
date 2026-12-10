@@ -19,6 +19,9 @@ import { TraceProcessor } from 'lighthouse/core/lib/tracehouse/trace-processor.j
 // Kann entfernt werden, sobald Lighthouse das selbst behandelt.
 {
   const original = TraceProcessor._isNavigationStartOfInterest;
+  if (typeof original !== 'function') {
+    throw new Error('Lighthouse-Patch veraltet: TraceProcessor._isNavigationStartOfInterest fehlt. Patch prüfen oder entfernen.');
+  }
   TraceProcessor._isNavigationStartOfInterest = function (event) {
     if (original.call(TraceProcessor, event)) return true;
     const d = event && event.name === 'navigationStart' && event.args && event.args.data;
